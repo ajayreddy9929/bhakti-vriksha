@@ -68,6 +68,35 @@ footer{background:#30291f;color:#f7ead7;padding:32px 5vw;text-align:center}foote
  .topbar-tagline{display:none}
  .brand-name{font-size:15px}
 }
+
+/* Sidebar navigation */
+.topbar{position:relative;z-index:42;align-items:center}
+.menu-toggle{display:none;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff8e9;border-radius:10px;padding:7px 11px;font:600 12px system-ui,sans-serif;cursor:pointer}
+.sidebar{position:fixed;z-index:40;top:54px;bottom:0;left:0;width:248px;padding:27px 17px 20px;background:#fffdf8;border-right:1px solid #e9dfcf;box-shadow:8px 0 28px rgba(60,45,25,.045);display:flex;flex-direction:column;gap:8px}
+.sidebar-heading{padding:0 12px 12px;color:#9a7650;font:700 10px system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase}
+.sidebar .tab-link{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid transparent;background:transparent;border-radius:13px;padding:13px 12px;color:#655744;font:600 13px system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.sidebar .tab-link:hover{background:#f7f2e9}
+.sidebar .tab-link.active{background:#e7efe4;border-color:#d2dfcb;color:#36543b;box-shadow:0 2px 8px rgba(65,85,54,.06)}
+.sidebar .tab-link span{line-height:1.3}
+.sidebar-footer{margin-top:auto;padding:17px 12px 8px;border-top:1px solid #eee6d8;color:#9a8a75;font:11px/1.8 system-ui,sans-serif}
+.hero,main,footer{margin-left:248px}
+.hero{width:calc(100% - 248px)}
+main{max-width:none;width:calc(100% - 248px);padding-left:clamp(22px,4vw,60px);padding-right:clamp(22px,4vw,60px)}
+.tab-panel{max-width:1120px;margin-left:auto;margin-right:auto}
+@media(max-width:760px){
+ .topbar{padding:9px 4vw;min-height:58px}
+ .menu-toggle{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto}
+ .topbar-tagline{display:none}
+ .sidebar{top:0;bottom:0;width:min(82vw,300px);padding:78px 17px 22px;transform:translateX(-105%);transition:transform .25s ease;box-shadow:12px 0 35px rgba(40,30,20,.16)}
+ body.sidebar-open .sidebar{transform:translateX(0)}
+ .sidebar-backdrop{display:block;position:fixed;z-index:39;inset:0;background:rgba(28,24,19,.38);border:0;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+ body.sidebar-open .sidebar-backdrop{opacity:1;visibility:visible}
+ .hero,main,footer{margin-left:0}
+ .hero{width:100%}
+ main{width:100%;padding-left:5vw;padding-right:5vw}
+}
+@media(min-width:761px){.sidebar-backdrop{display:none}}
+@media(prefers-reduced-motion:reduce){.sidebar,.sidebar-backdrop{transition:none}}
 </style>
 </head>
 <body>
@@ -78,8 +107,9 @@ footer{background:#30291f;color:#f7ead7;padding:32px 5vw;text-align:center}foote
     <span class="brand-name">Rupanurag Bhakti Vriksha</span>
   </div>
   <span class="topbar-tagline">Learn · Reflect · Apply</span>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰ <span>Menu</span></button>
 </div>
-<nav class="portal-nav tab-nav" id="portalNav" aria-label="Main navigation"><button class="tab-link active" type="button" data-tab="home" aria-selected="true">🏡 Home</button><button class="tab-link" type="button" data-tab="downloads" aria-selected="false">📥 Downloads & PDFs</button><button class="tab-link" type="button" data-tab="prayers" aria-selected="false">🙏 Prayers & Mantras</button><button class="tab-link" type="button" data-tab="notes" aria-selected="false">📝 Study Notes</button><button class="tab-link" type="button" data-tab="library" aria-selected="false">📚 Scripture Library</button></nav>
+<aside class="sidebar" id="siteSidebar" aria-label="Main navigation"><div class="sidebar-heading">Explore</div><button class="tab-link active" type="button" data-tab="home" aria-selected="true">🏡 <span>Home</span></button><button class="tab-link" type="button" data-tab="downloads" aria-selected="false">📥 <span>Downloads & PDFs</span></button><button class="tab-link" type="button" data-tab="prayers" aria-selected="false">🙏 <span>Prayers & Mantras</span></button><button class="tab-link" type="button" data-tab="notes" aria-selected="false">📝 <span>Study Notes</span></button><button class="tab-link" type="button" data-tab="library" aria-selected="false">📚 <span>Scripture Library</span></button><div class="sidebar-footer">Learn · Reflect · Apply<br/>Hare Krishna 🙏</div></aside><button class="sidebar-backdrop" id="sidebarBackdrop" type="button" aria-label="Close navigation"></button>
 <header class="hero"><div class="hero-inner"><div class="eyebrow">A shared space for spiritual learning</div><h1>Bhakti Vriksha</h1><p>Revisit the wisdom we explore together — weekly summaries, important shlokas, and practical ways to bring Krishna consciousness into daily life.</p><div class="hero-meta"><span class="pill">Weekly session notes</span><span class="pill">Shlokas & meanings</span><span class="pill">Personal application</span></div></div></header>
 <main>
 
@@ -112,7 +142,7 @@ function searchable(s){return[s.title,s.tag,s.intro,...s.summary,...s.shlokas.ma
 function render(){const q=search.value.trim().toLowerCase();const items=sessions.filter(s=>(activeFilter==='all'||s.category===activeFilter)&&(!q||searchable(s).includes(q)));grid.innerHTML=items.map(s=>`<article class="week-card"><div class="week-no">Week ${s.id} · ${s.tag}</div><h3>${s.title}</h3><p>${s.intro}</p><div class="card-bottom"><span>${s.shlokas.length} key shlokas</span><button class="open-link" onclick="openSession(${s.id})">Explore session ↗</button></div></article>`).join('');document.getElementById('count').textContent=`${items.length} of ${sessions.length} sessions shown`;document.getElementById('empty').style.display=items.length?'none':'block'}
 function openSession(id){const s=sessions.find(x=>x.id===id);if(!s)return;detail.innerHTML=`<div class="detail-top"><div class="kicker">Week ${s.id} · ${s.tag}</div><button class="back" onclick="closeSession()">← Back to all sessions</button></div><h2>${s.title}</h2><p class="detail-lead">${s.intro}</p><div class="detail-columns"><div><div class="panel"><h3>Session summary</h3><ul>${s.summary.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="callout"><strong>Key takeaway</strong><p>${s.takeaway}</p></div><div class="callout"><strong>Practical application</strong><p>${s.application}</p></div><div class="callout"><strong>Homework / reflection</strong><p>${s.homework}</p></div></div><div class="panel"><h3>Important shlokas</h3>${s.shlokas.map(x=>`<div class="shloka"><div class="ref">${x.ref}</div><div class="sanskrit">${x.text}</div><p>${x.meaning}</p></div>`).join('')}</div></div>`;detail.classList.add('show');detail.scrollIntoView({behavior:'smooth',block:'start'})}
 function closeSession(){detail.classList.remove('show');detail.innerHTML='';document.querySelector('.section-head').scrollIntoView({behavior:'smooth'})}
-document.querySelectorAll('.tab-link').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.tab;document.querySelectorAll('.tab-link').forEach(x=>{const selected=x===button;x.classList.toggle('active',selected);x.setAttribute('aria-selected',selected?'true':'false')});document.querySelectorAll('[data-tab-panel]').forEach(panel=>panel.classList.toggle('active',panel.dataset.tabPanel===target));document.getElementById('portalNav').scrollIntoView({behavior:'smooth',block:'start'});button.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}));
+const sidebar=document.getElementById('siteSidebar'),menuToggle=document.getElementById('menuToggle'),sidebarBackdrop=document.getElementById('sidebarBackdrop');function closeSidebar(){document.body.classList.remove('sidebar-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Open navigation')}function toggleSidebar(){const open=!document.body.classList.contains('sidebar-open');document.body.classList.toggle('sidebar-open',open);menuToggle.setAttribute('aria-expanded',open?'true':'false');menuToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation')}menuToggle.addEventListener('click',toggleSidebar);sidebarBackdrop.addEventListener('click',closeSidebar);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar()});document.querySelectorAll('.tab-link').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.tab;document.querySelectorAll('.tab-link').forEach(x=>{const selected=x.dataset.tab===target;x.classList.toggle('active',selected);x.setAttribute('aria-selected',selected?'true':'false')});document.querySelectorAll('[data-tab-panel]').forEach(panel=>panel.classList.toggle('active',panel.dataset.tabPanel===target));closeSidebar();window.scrollTo({top:0,behavior:'smooth'})}));
 search.addEventListener('input',render);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeFilter=b.dataset.filter;render()}));render();
 </script>
 </body>
