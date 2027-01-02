@@ -24,7 +24,7 @@ The site is also configured as an installable Progressive Web App named **Rupanu
 
 - The web app manifest is in `manifest.json`.
 - The service worker in `service-worker.js` caches the app shell and session data for basic offline access after the first successful load.
-- App icon artwork is in `icons/app-icon.svg`.
+- App icon artwork is in `icons/app-icon.svg`, with Android-sized PNG assets at `icons/app-icon-192.png` and `icons/app-icon-512.png`.
 - All PWA paths are relative so the project works from the GitHub Pages subpath `/bhakti-vriksha/`.
 
 ### Install on Android
