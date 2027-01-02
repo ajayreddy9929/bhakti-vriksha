@@ -4,7 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Bhakti Vriksha weekly session summaries, important shlokas and practical takeaways.">
-<title>Bhakti Vriksha | Learn • Reflect • Apply</title>
+<title>Rupanurag Bhakti Vriksha | Learn • Reflect • Apply</title>
+<meta name="application-name" content="Rupanurag Bhakti Vriksha">
+<meta name="theme-color" content="#493727">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rupanurag Bhakti Vriksha">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/app-icon.svg">
 <style>
 :root{--ink:#29251f;--muted:#71695e;--cream:#fbf8f1;--paper:#fffdf8;--saffron:#c66b32;--saffron-dark:#99491f;--gold:#d6a64e;--green:#536b50;--line:#e9dfcf;--shadow:0 14px 40px rgba(71,49,25,.08);--radius:22px}
 *{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}button,.filter,.back,.open-link{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(214,166,78,.65);outline-offset:3px}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65}button,input{font:inherit}a{color:inherit}
@@ -286,6 +294,16 @@ function openSession(id){const s=sessions.find(x=>x.id===id);const card=document
 function closeSession(){document.querySelectorAll('.inline-session').forEach(x=>{x.hidden=true;x.innerHTML=''});document.querySelectorAll('.week-card .open-link').forEach(x=>{x.textContent='Explore session ↗';x.setAttribute('aria-expanded','false')})}
 const sidebar=document.getElementById('siteSidebar'),menuToggle=document.getElementById('menuToggle'),sidebarBackdrop=document.getElementById('sidebarBackdrop');function closeSidebar(){document.body.classList.remove('sidebar-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Open navigation')}function toggleSidebar(){const open=!document.body.classList.contains('sidebar-open');document.body.classList.toggle('sidebar-open',open);menuToggle.setAttribute('aria-expanded',open?'true':'false');menuToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation')}menuToggle.addEventListener('click',toggleSidebar);sidebarBackdrop.addEventListener('click',closeSidebar);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar()});document.querySelectorAll('.tab-link').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.tab;document.querySelectorAll('.tab-link').forEach(x=>{const selected=x.dataset.tab===target;x.classList.toggle('active',selected);x.setAttribute('aria-selected',selected?'true':'false')});document.querySelectorAll('[data-tab-panel]').forEach(panel=>panel.classList.toggle('active',panel.dataset.tabPanel===target));closeSidebar();window.scrollTo({top:0,behavior:'smooth'})}));
 search.addEventListener('input',render);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeFilter=b.dataset.filter;render()}));render();
+</script>
+
+<script>
+/* Progressive Web App support; relative paths keep GitHub Pages project hosting working. */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js', { scope: './' })
+      .catch(error => console.info('Offline support is unavailable in this browser:', error));
+  });
+}
 </script>
 </body>
 </html>
