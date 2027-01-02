@@ -1,7 +1,7 @@
 /* Rupanurag Bhakti Vriksha offline support.
    All URLs are resolved against the GitHub Pages project scope. */
 const CACHE_NAME = "rupanurag-bv-shell-v1";
-const APP_SHELL = ["./", "./index.html", "./sessions.js", "./manifest.json", "./icons/app-icon.svg"];
+const APP_SHELL = ["./", "./index.html", "./sessions.js", "./manifest.json", "./icons/app-icon.svg", "./icons/app-icon-192.png", "./icons/app-icon-512.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
